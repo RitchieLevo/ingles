@@ -1,0 +1,1176 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Japanglish - English Words in Japanese</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --azul: #103aad;
+            --naranja: #ff6d00;
+            --cian: #00e5ff;
+            --blanco: #ffffff;
+            --gris-claro: #f5f7fa;
+            --gris-oscuro: #2d3748;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--gris-oscuro);
+            overflow-x: hidden;
+        }
+
+        /* Navegación */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(16, 58, 173, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 5%;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: var(--blanco);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        nav a:hover {
+            color: var(--cian);
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--naranja);
+            transition: width 0.3s;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section - Fondo Naranja */
+        .hero {
+            margin-top: 60px;
+            background: linear-gradient(135deg, var(--naranja) 0%, #ff8533 100%);
+            color: var(--blanco);
+            padding: 6rem 5%;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '和';
+            position: absolute;
+            font-size: 400px;
+            opacity: 0.05;
+            top: -100px;
+            right: -100px;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .hero::after {
+            content: '英';
+            position: absolute;
+            font-size: 300px;
+            opacity: 0.05;
+            bottom: -50px;
+            left: -50px;
+            animation: float 8s ease-in-out infinite reverse;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero .subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+
+        .hero .japanglish-badge {
+            display: inline-block;
+            background: var(--cian);
+            color: var(--azul);
+            padding: 0.5rem 2rem;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-top: 1rem;
+            animation: fadeInUp 1s ease 0.4s both;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Secciones Generales */
+        section {
+            padding: 5rem 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            color: var(--azul);
+            position: relative;
+            display: inline-block;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 60%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--naranja), var(--cian));
+            border-radius: 2px;
+        }
+
+        /* Intro Section - Fondo Cian suave */
+        .intro {
+            background: linear-gradient(to bottom, var(--gris-claro), var(--blanco));
+        }
+
+        .intro-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .intro-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        .intro-text p {
+            margin-bottom: 1.5rem;
+        }
+
+        .highlight-box {
+            background: var(--azul);
+            color: var(--blanco);
+            padding: 2rem;
+            border-radius: 15px;
+            border-left: 5px solid var(--naranja);
+            box-shadow: 0 10px 30px rgba(16, 58, 173, 0.2);
+        }
+
+        .highlight-box h3 {
+            color: var(--cian);
+            margin-bottom: 1rem;
+        }
+
+        /* Cards Grid */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .card {
+            background: var(--blanco);
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border-top: 4px solid var(--cian);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, transparent 0%, rgba(0, 229, 255, 0.05) 100%);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .card:hover::before {
+            opacity: 1;
+        }
+
+        .card h3 {
+            color: var(--azul);
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .card .katakana {
+            font-size: 2rem;
+            color: var(--naranja);
+            font-weight: bold;
+            margin: 1rem 0;
+            display: block;
+        }
+
+        .card .romaji {
+            color: #666;
+            font-style: italic;
+            margin-bottom: 0.5rem;
+        }
+
+        .card .meaning {
+            background: var(--gris-claro);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            display: inline-block;
+            margin-top: 0.5rem;
+            font-weight: 600;
+            color: var(--azul);
+        }
+
+        /* Wasei-Eigo Section - Fondo Azul */
+        .wasei-section {
+            background: var(--azul);
+            color: var(--blanco);
+            position: relative;
+        }
+
+        .wasei-section h2 {
+            color: var(--cian);
+        }
+
+        .wasei-section h2::after {
+            background: var(--naranja);
+        }
+
+        .wasei-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .wasei-card {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 2rem;
+            border: 2px solid rgba(0, 229, 255, 0.3);
+            transition: all 0.3s;
+        }
+
+        .wasei-card:hover {
+            background: rgba(255,255,255,0.2);
+            transform: scale(1.02);
+            border-color: var(--naranja);
+        }
+
+        .wasei-card .surprise {
+            background: var(--naranja);
+            color: var(--blanco);
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            display: inline-block;
+            margin-bottom: 1rem;
+        }
+
+        /* Interactive Quiz Section - Fondo Naranja */
+        .quiz-section {
+            background: linear-gradient(135deg, var(--naranja) 0%, #ff8533 100%);
+            color: var(--blanco);
+        }
+
+        .quiz-section h2 {
+            color: var(--blanco);
+        }
+
+        .quiz-section h2::after {
+            background: var(--cian);
+        }
+
+        .quiz-container {
+            background: var(--blanco);
+            color: var(--gris-oscuro);
+            border-radius: 20px;
+            padding: 3rem;
+            max-width: 800px;
+            margin: 2rem auto;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        .quiz-question {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            text-align: center;
+            color: var(--azul);
+        }
+
+        .quiz-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .quiz-option {
+            padding: 1.5rem;
+            border: 3px solid var(--gris-claro);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .quiz-option:hover {
+            border-color: var(--cian);
+            background: var(--gris-claro);
+            transform: translateY(-3px);
+        }
+
+        .quiz-option.correct {
+            border-color: #48bb78;
+            background: #c6f6d5;
+            color: #22543d;
+        }
+
+        .quiz-option.incorrect {
+            border-color: #f56565;
+            background: #fed7d7;
+            color: #742a2a;
+        }
+
+        .quiz-score {
+            text-align: center;
+            font-size: 1.2rem;
+            margin-top: 2rem;
+            padding: 1rem;
+            background: var(--gris-claro);
+            border-radius: 10px;
+        }
+
+        /* Audio Game Section - Fondo Cian */
+        .audio-game {
+            background: linear-gradient(to bottom, #e0f7fa, var(--blanco));
+        }
+
+        .audio-game h2 {
+            color: var(--azul);
+        }
+
+        .audio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .audio-card {
+            background: var(--blanco);
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 3px solid transparent;
+        }
+
+        .audio-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .audio-card.active {
+            border-color: var(--naranja);
+            background: #fff5f0;
+        }
+
+        .audio-card .play-btn {
+            width: 80px;
+            height: 80px;
+            background: var(--azul);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            color: var(--blanco);
+            font-size: 2rem;
+            transition: all 0.3s;
+        }
+
+        .audio-card:hover .play-btn {
+            background: var(--naranja);
+            transform: scale(1.1);
+        }
+
+        .audio-card .word {
+            font-size: 1.8rem;
+            color: var(--azul);
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Brands Section */
+        .brands-section {
+            background: var(--gris-claro);
+        }
+
+        .brand-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            justify-content: center;
+            margin-top: 3rem;
+        }
+
+        .brand-item {
+            background: var(--blanco);
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            min-width: 200px;
+            transition: transform 0.3s;
+            border-bottom: 4px solid var(--cian);
+        }
+
+        .brand-item:hover {
+            transform: translateY(-5px) rotate(2deg);
+            border-bottom-color: var(--naranja);
+        }
+
+        .brand-item .english {
+            font-size: 1.3rem;
+            color: var(--azul);
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .brand-item .japanese {
+            font-size: 1.5rem;
+            color: var(--naranja);
+            margin-bottom: 0.5rem;
+        }
+
+        .brand-item .short {
+            background: var(--cian);
+            color: var(--azul);
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            display: inline-block;
+        }
+
+        /* Japanese to English Section - Fondo degradado */
+        .japan-to-eng {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: var(--blanco);
+        }
+
+        .japan-to-eng h2 {
+            color: var(--blanco);
+        }
+
+        .japan-to-eng h2::after {
+            background: var(--naranja);
+        }
+
+        .category-tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: 1rem 2rem;
+            background: rgba(255,255,255,0.2);
+            border: none;
+            border-radius: 30px;
+            color: var(--blanco);
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .tab-btn:hover, .tab-btn.active {
+            background: var(--naranja);
+            transform: translateY(-2px);
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+
+        .tab-content.active {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .word-item {
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            padding: 1.5rem;
+            border-radius: 10px;
+            border-left: 4px solid var(--cian);
+        }
+
+        .word-item h4 {
+            color: var(--cian);
+            margin-bottom: 0.5rem;
+            font-size: 1.3rem;
+        }
+
+        .word-item .kanji {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--azul);
+            color: var(--blanco);
+            text-align: center;
+            padding: 3rem 5%;
+        }
+
+        footer .resources {
+            margin-top: 2rem;
+        }
+
+        footer a {
+            color: var(--cian);
+            text-decoration: none;
+            margin: 0 1rem;
+            transition: color 0.3s;
+        }
+
+        footer a:hover {
+            color: var(--naranja);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .intro-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .quiz-options {
+                grid-template-columns: 1fr;
+            }
+            
+            nav ul {
+                gap: 1rem;
+                font-size: 0.9rem;
+            }
+        }
+
+        /* Scroll animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Loading animation for audio */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,.3);
+            border-radius: 50%;
+            border-top-color: var(--blanco);
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navegación -->
+    <nav>
+        <ul>
+            <li><a href="#inicio">Inicio</a></li>
+            <li><a href="#loanwords">Loanwords</a></li>
+            <li><a href="#wasei">Wasei-Eigo</a></li>
+            <li><a href="#quiz">Quiz</a></li>
+            <li><a href="#audio">Audio Game</a></li>
+            <li><a href="#brands">Brands</a></li>
+            <li><a href="#japan">Japan → English</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="inicio">
+        <h1>English Words in Japanese</h1>
+        <p class="subtitle">Do You Know Japanglish?</p>
+        <div class="japanglish-badge">ジャパングリッシュ</div>
+    </section>
+
+    <!-- Introduction -->
+    <section class="intro">
+        <div class="intro-content">
+            <div class="intro-text fade-in">
+                <h2>What is Japanglish?</h2>
+                <p>The Japanese language can be very difficult for English speakers to learn because these two languages are completely different in every aspect: origin, writing system, grammar, and pronunciation.</p>
+                <p>But when it comes to vocabulary, you may be surprised to hear that this isn't really the case. There are actually <strong>a lot of English loanwords in Japanese!</strong></p>
+                <div class="highlight-box">
+                    <h3>Two Types of English Words:</h3>
+                    <p><strong>1. Loanwords (外来語 - gairai-go)</strong><br>
+                    English words used with the same meaning but Japanese pronunciation.</p>
+                    <p><strong>2. Wasei-Eigo (和製英語)</strong><br>
+                    "English made in Japan" - words with unique meanings or combinations only used in Japan.</p>
+                </div>
+            </div>
+            <div class="fade-in">
+                <div class="card" style="border-top-color: var(--naranja);">
+                    <h3>Did You Know?</h3>
+                    <p>After two centuries of isolation (鎖国 - Sakoku), Japan opened to foreign countries in the mid-nineteenth century. English loanwords started to gain prevalence during the post-World War II period.</p>
+                    <p style="margin-top: 1rem;"><strong>Fun fact:</strong> All consonants in Japanese end with a vowel, and there's no distinction between L and R!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Loanwords Section -->
+    <section id="loanwords">
+        <h2 class="fade-in">Typical English Loanwords</h2>
+        <p class="fade-in" style="margin-bottom: 2rem;">These words have the same meaning as their English counterparts and are commonly used in daily conversations.</p>
+        
+        <div class="cards-grid" id="loanwords-grid">
+            <!-- Generated by JavaScript -->
+        </div>
+    </section>
+
+    <!-- Wasei-Eigo Section -->
+    <section class="wasei-section" id="wasei">
+        <h2 class="fade-in">Wasei-Eigo: English Made in Japan</h2>
+        <p class="fade-in" style="margin-bottom: 2rem; opacity: 0.9;">These words have undergone alterations and may have completely different meanings!</p>
+        
+        <div class="wasei-grid" id="wasei-grid">
+            <!-- Generated by JavaScript -->
+        </div>
+    </section>
+
+    <!-- Abbreviations -->
+    <section style="background: var(--blanco);">
+        <h2 class="fade-in">Abbreviated Word Combinations</h2>
+        <p class="fade-in" style="margin-bottom: 2rem;">In Japanese, it's common for two or more English words to be shortened into one word (usually with four syllables).</p>
+        
+        <div class="cards-grid" id="abbrev-grid">
+            <!-- Generated by JavaScript -->
+        </div>
+    </section>
+
+    <!-- Quiz Section -->
+    <section class="quiz-section" id="quiz">
+        <h2 class="fade-in">Test Your Knowledge!</h2>
+        <p class="fade-in" style="text-align: center; margin-bottom: 2rem;">Can you guess the real meaning of these Wasei-Eigo words?</p>
+        
+        <div class="quiz-container fade-in">
+            <div id="quiz-content">
+                <div class="quiz-question" id="question-text"></div>
+                <div class="quiz-options" id="options-container"></div>
+                <div class="quiz-score" id="score-display" style="display: none;"></div>
+            </div>
+            <button onclick="restartQuiz()" style="margin-top: 2rem; padding: 1rem 2rem; background: var(--azul); color: white; border: none; border-radius: 10px; cursor: pointer; font-size: 1rem; display: none;" id="restart-btn">Play Again</button>
+        </div>
+    </section>
+
+    <!-- Audio Game Section -->
+    <section class="audio-game" id="audio">
+        <h2 class="fade-in">Listen & Match</h2>
+        <p class="fade-in" style="text-align: center; margin-bottom: 2rem;">Click the play button to hear the Japanese pronunciation and match it with the English word.</p>
+        
+        <div class="audio-grid" id="audio-grid">
+            <!-- Generated by JavaScript -->
+        </div>
+    </section>
+
+    <!-- Brands Section -->
+    <section class="brands-section" id="brands">
+        <h2 class="fade-in">Famous Brands in Japanese</h2>
+        <p class="fade-in" style="text-align: center; margin-bottom: 2rem;">World-famous brand names are pronounced according to Japanese pronunciation rules.</p>
+        
+        <div class="brand-list" id="brands-list">
+            <!-- Generated by JavaScript -->
+        </div>
+    </section>
+
+    <!-- Japanese to English Section -->
+    <section class="japan-to-eng" id="japan">
+        <h2 class="fade-in">English Words Borrowed From Japanese</h2>
+        <p class="fade-in" style="text-align: center; margin-bottom: 2rem;">Due to globalization, there are also plenty of popular Japanese words in English!</p>
+        
+        <div class="category-tabs fade-in">
+            <button class="tab-btn active" onclick="showTab('food')">Food</button>
+            <button class="tab-btn" onclick="showTab('culture')">Culture</button>
+            <button class="tab-btn" onclick="showTab('other')">Other</button>
+        </div>
+        
+        <div id="food" class="tab-content active">
+            <!-- Generated by JavaScript -->
+        </div>
+        <div id="culture" class="tab-content">
+            <!-- Generated by JavaScript -->
+        </div>
+        <div id="other" class="tab-content">
+            <!-- Generated by JavaScript -->
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <h3>Resources & Further Learning</h3>
+        <div class="resources">
+            <p>Practice writing Katakana: <a href="https://www.tanoshiijapanese.com/practice/" target="_blank">Tanoshii Japanese</a></p>
+            <p>Watch interviews with native speakers: <a href="https://www.youtube.com/watch?v=nuhOF38YWH0" target="_blank">YouTube Video</a></p>
+        </div>
+        <p style="margin-top: 2rem; opacity: 0.8;">&copy; 2026 Japanglish Learning Project | Academy Plus</p>
+    </footer>
+
+    <script>
+        // Data
+        const loanwords = [
+            { katakana: 'カメラ', romaji: 'kamera', english: 'camera' },
+            { katakana: 'タクシー', romaji: 'takushī', english: 'taxi' },
+            { katakana: 'クリック', romaji: 'kurikku', english: 'click' },
+            { katakana: 'グラス', romaji: 'gurasu', english: 'glass' },
+            { katakana: 'スプーン', romaji: 'supūn', english: 'spoon' },
+            { katakana: 'フォーク', romaji: 'fōku', english: 'fork' },
+            { katakana: 'ビール', romaji: 'bīru', english: 'beer' },
+            { katakana: 'コンピューター', romaji: 'conpyūtā', english: 'computer' },
+            { katakana: 'インターネット', romaji: 'intānetto', english: 'internet' },
+            { katakana: 'ホテル', romaji: 'hoteru', english: 'hotel' },
+            { katakana: 'レストラン', romaji: 'resutoran', english: 'restaurant' },
+            { katakana: 'エレベーター', romaji: 'erebētā', english: 'elevator' }
+        ];
+
+        const waseiEigo = [
+            { katakana: 'マンション', romaji: 'manshon', english: 'mansion', meaning: 'apartment (bigger building)', surprise: 'Not a mansion!' },
+            { katakana: 'アパート', romaji: 'apāto', english: 'apart', meaning: 'apartment (smaller building)', surprise: 'Not "apart"!' },
+            { katakana: 'コンセント', romaji: 'consento', english: 'consent', meaning: 'electrical outlet', surprise: 'Not consent!' },
+            { katakana: 'メイク', romaji: 'meiku', english: 'make', meaning: 'makeup', surprise: 'Not "make"!' },
+            { katakana: 'リンス', romaji: 'rinsu', english: 'rinse', meaning: 'hair conditioner', surprise: 'Not rinse!' },
+            { katakana: 'アイス', romaji: 'aisu', english: 'ice', meaning: 'ice cream', surprise: 'Not just ice!' },
+            { katakana: 'ファイト!', romaji: 'faito!', english: 'fight', meaning: 'Hang in there! / You can do it!', surprise: 'Encouragement!' }
+        ];
+
+        const abbreviations = [
+            { katakana: 'リモコン', romaji: 'rimokon', full: 'remote controller', meaning: 'remote controller' },
+            { katakana: 'マスコミ', romaji: 'masukomi', full: 'mass communication', meaning: 'mass media / the press' },
+            { katakana: 'エアコン', romaji: 'eakon', full: 'air conditioner', meaning: 'air conditioner' },
+            { katakana: 'パソコン', romaji: 'pasokon', full: 'personal computer', meaning: 'computer' },
+            { katakana: 'コンビニ', romaji: 'konbini', full: 'convenience store', meaning: '24/7 convenience store' },
+            { katakana: 'OL', romaji: 'ōeru', full: 'office lady', meaning: 'office worker (female)' }
+        ];
+
+        const brands = [
+            { english: 'Google', japanese: 'グーグル', romaji: 'Gūguru', short: null },
+            { english: 'Apple', japanese: 'アップル', romaji: 'Appuru', short: null },
+            { english: 'Starbucks', japanese: 'スターバックス', romaji: 'Sutābakkusu', short: 'スタバ (Sutaba)' },
+            { english: 'McDonald\'s', japanese: 'マクドナルド', romaji: 'Makudonarudo', short: 'マック (Makku) / マクド (Makudo)' },
+            { english: 'KFC', japanese: 'ケンタッキー', romaji: 'Kentakkī', short: 'ケンタ (Kenta)' }
+        ];
+
+        const japaneseToEnglish = {
+            food: [
+                { word: 'Sushi', kanji: '寿司 / すし', desc: 'Vinegared rice with raw/cooked seafood' },
+                { word: 'Teriyaki', kanji: '照り焼き / てりやき', desc: 'Grilled with soy sauce glaze (teri=luster, yaki=grill)' },
+                { word: 'Tofu', kanji: '豆腐 / とうふ', desc: 'Bean curd made from soybeans' },
+                { word: 'Edamame', kanji: '枝豆 / えだまめ', desc: 'Immature soybeans, boiled and salted' },
+                { word: 'Sake', kanji: '酒 / さけ', desc: 'Japanese rice wine' },
+                { word: 'Matcha', kanji: '抹茶 / まっちゃ', desc: 'Finely ground green tea powder' },
+                { word: 'Bento', kanji: '弁当 / べんとう', desc: 'Reusable lunch box with single-portion meal' }
+            ],
+            culture: [
+                { word: 'Bonsai', kanji: '盆栽 / ぼんさい', desc: 'Art of growing small trees in containers (tray planting)' },
+                { word: 'Origami', kanji: '折り紙 / おりがみ', desc: 'Art of paper folding (ori=fold, kami=paper)' },
+                { word: 'Emoji', kanji: '絵文字 / えもじ', desc: 'Pictographs for electronic messages (e=picture, moji=character)' },
+                { word: 'Manga', kanji: '漫画 / まんが', desc: 'Japanese-style comics' },
+                { word: 'Cosplay', kanji: 'コスプレ', desc: 'Costume play - dressing as characters' },
+                { word: 'Karaoke', kanji: 'カラオケ', desc: 'Empty orchestra (kara=empty, ōkesutora=orchestra)' }
+            ],
+            other: [
+                { word: 'Sudoku', kanji: '数独 / すうどく', desc: 'Number-placement puzzle (number + single)' },
+                { word: 'Tsunami', kanji: '津波 / つなみ', desc: 'Port wave - huge ocean waves' },
+                { word: 'Typhoon', kanji: '台風 / たいふう', desc: 'Tropical cyclone in Northwestern Pacific' }
+            ]
+        };
+
+        const quizQuestions = [
+            {
+                question: 'What does マンション (manshon) mean?',
+                options: ['A luxurious mansion', 'An apartment (large building)', 'A shopping mall', 'A hotel'],
+                correct: 1
+            },
+            {
+                question: 'What does ファイト! (faito!) mean?',
+                options: ['Start fighting!', 'Good luck! / You can do it!', 'Stop it!', 'Be careful!'],
+                correct: 1
+            },
+            {
+                question: 'What does コンセント (consento) mean?',
+                options: ['Agreement/consent', 'Electrical outlet', 'Concentration', 'Content'],
+                correct: 1
+            },
+            {
+                question: 'What does アイス (aisu) mean?',
+                options: ['Ice cubes', 'Ice cream', 'Cold water', 'Winter'],
+                correct: 1
+            },
+            {
+                question: 'What does リンス (rinsu) mean?',
+                options: ['To rinse dishes', 'Hair conditioner', 'To clean', 'Rinse cycle'],
+                correct: 1
+            }
+        ];
+
+        // Generate Loanwords Cards
+        function generateLoanwords() {
+            const grid = document.getElementById('loanwords-grid');
+            loanwords.forEach(word => {
+                const card = document.createElement('div');
+                card.className = 'card fade-in';
+                card.innerHTML = `
+                    <h3>${word.english}</h3>
+                    <span class="katakana">${word.katakana}</span>
+                    <div class="romaji">${word.romaji}</div>
+                    <span class="meaning">Same meaning</span>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // Generate Wasei-Eigo Cards
+        function generateWaseiEigo() {
+            const grid = document.getElementById('wasei-grid');
+            waseiEigo.forEach(word => {
+                const card = document.createElement('div');
+                card.className = 'wasei-card fade-in';
+                card.innerHTML = `
+                    <span class="surprise">${word.surprise}</span>
+                    <h3>${word.english}</h3>
+                    <div style="font-size: 2rem; color: var(--cian); margin: 1rem 0;">${word.katakana}</div>
+                    <div style="font-style: italic; margin-bottom: 1rem;">${word.romaji}</div>
+                    <div style="background: rgba(255,255,255,0.2); padding: 1rem; border-radius: 10px;">
+                        <strong>Actually means:</strong><br>
+                        ${word.meaning}
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // Generate Abbreviations
+        function generateAbbreviations() {
+            const grid = document.getElementById('abbrev-grid');
+            abbreviations.forEach(word => {
+                const card = document.createElement('div');
+                card.className = 'card fade-in';
+                card.style.borderTopColor = 'var(--naranja)';
+                card.innerHTML = `
+                    <h3>${word.full}</h3>
+                    <span class="katakana">${word.katakana}</span>
+                    <div class="romaji">${word.romaji}</div>
+                    <span class="meaning">${word.meaning}</span>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // Generate Brands
+        function generateBrands() {
+            const list = document.getElementById('brands-list');
+            brands.forEach(brand => {
+                const item = document.createElement('div');
+                item.className = 'brand-item fade-in';
+                item.innerHTML = `
+                    <div class="english">${brand.english}</div>
+                    <div class="japanese">${brand.japanese}</div>
+                    <div style="color: #666; font-size: 0.9rem; margin-bottom: 0.5rem;">${brand.romaji}</div>
+                    ${brand.short ? `<div class="short">Common: ${brand.short}</div>` : ''}
+                `;
+                list.appendChild(item);
+            });
+        }
+
+        // Generate Japanese to English Tabs
+        function generateJapaneseToEnglish() {
+            Object.keys(japaneseToEnglish).forEach(category => {
+                const container = document.getElementById(category);
+                japaneseToEnglish[category].forEach(word => {
+                    const item = document.createElement('div');
+                    item.className = 'word-item fade-in';
+                    item.innerHTML = `
+                        <h4>${word.word}</h4>
+                        <span class="kanji">${word.kanji}</span>
+                        <p>${word.desc}</p>
+                    `;
+                    container.appendChild(item);
+                });
+            });
+        }
+
+        // Tab Functionality
+        function showTab(tabName) {
+            // Hide all tabs
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            // Remove active from all buttons
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            // Show selected tab
+            document.getElementById(tabName).classList.add('active');
+            // Activate button
+            event.target.classList.add('active');
+        }
+
+        // Quiz Functionality
+        let currentQuestion = 0;
+        let score = 0;
+        let answered = false;
+
+        function loadQuiz() {
+            if (currentQuestion >= quizQuestions.length) {
+                showQuizResults();
+                return;
+            }
+
+            const q = quizQuestions[currentQuestion];
+            document.getElementById('question-text').textContent = `Question ${currentQuestion + 1}: ${q.question}`;
+            
+            const optionsContainer = document.getElementById('options-container');
+            optionsContainer.innerHTML = '';
+            
+            q.options.forEach((option, index) => {
+                const btn = document.createElement('div');
+                btn.className = 'quiz-option';
+                btn.textContent = option;
+                btn.onclick = () => checkAnswer(index, btn);
+                optionsContainer.appendChild(btn);
+            });
+            
+            answered = false;
+        }
+
+        function checkAnswer(selectedIndex, btnElement) {
+            if (answered) return;
+            answered = true;
+            
+            const correct = quizQuestions[currentQuestion].correct;
+            const options = document.querySelectorAll('.quiz-option');
+            
+            if (selectedIndex === correct) {
+                btnElement.classList.add('correct');
+                score++;
+            } else {
+                btnElement.classList.add('incorrect');
+                options[correct].classList.add('correct');
+            }
+            
+            setTimeout(() => {
+                currentQuestion++;
+                loadQuiz();
+            }, 1500);
+        }
+
+        function showQuizResults() {
+            document.getElementById('question-text').textContent = 'Quiz Complete!';
+            document.getElementById('options-container').innerHTML = '';
+            document.getElementById('score-display').style.display = 'block';
+            document.getElementById('score-display').innerHTML = `
+                <strong>Your Score: ${score} out of ${quizQuestions.length}</strong><br>
+                ${score === quizQuestions.length ? '🎉 Perfect! You\'re a Japanglish master!' : 
+                  score >= 3 ? '👍 Good job! Keep learning!' : '📚 Keep practicing!'}
+            `;
+            document.getElementById('restart-btn').style.display = 'inline-block';
+        }
+
+        function restartQuiz() {
+            currentQuestion = 0;
+            score = 0;
+            document.getElementById('score-display').style.display = 'none';
+            document.getElementById('restart-btn').style.display = 'none';
+            loadQuiz();
+        }
+
+        // Audio Game (Simulated)
+        function generateAudioGame() {
+            const grid = document.getElementById('audio-grid');
+            const words = [
+                { katakana: 'カメラ', romaji: 'kamera', english: 'Camera' },
+                { katakana: 'コンピューター', romaji: 'conpyūtā', english: 'Computer' },
+                { katakana: 'レストラン', romaji: 'resutoran', english: 'Restaurant' },
+                { katakana: 'エレベーター', romaji: 'erebētā', english: 'Elevator' },
+                { katakana: 'コンビニ', romaji: 'konbini', english: 'Convenience Store' },
+                { katakana: 'アイスクリーム', romaji: 'aisu kurīmu', english: 'Ice Cream' }
+            ];
+
+            words.forEach(word => {
+                const card = document.createElement('div');
+                card.className = 'audio-card fade-in';
+                card.innerHTML = `
+                    <div class="play-btn" onclick="playAudio(this, '${word.romaji}')">▶</div>
+                    <div class="word">${word.katakana}</div>
+                    <div style="color: #666; margin-bottom: 1rem;">${word.romaji}</div>
+                    <div style="font-weight: bold; color: var(--azul);">${word.english}</div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function playAudio(btnElement, romaji) {
+            // Visual feedback
+            btnElement.parentElement.classList.add('active');
+            
+            // In a real implementation, this would play actual audio
+            // For now, we'll simulate with speech synthesis if available
+            if ('speechSynthesis' in window) {
+                const utterance = new SpeechSynthesisUtterance(romaji);
+                utterance.lang = 'ja-JP';
+                utterance.rate = 0.8;
+                speechSynthesis.speak(utterance);
+            } else {
+                // Fallback visual feedback
+                btnElement.innerHTML = '<div class="loading"></div>';
+                setTimeout(() => {
+                    btnElement.innerHTML = '▶';
+                }, 1000);
+            }
+            
+            setTimeout(() => {
+                btnElement.parentElement.classList.remove('active');
+            }, 2000);
+        }
+
+        // Scroll Animation Observer
+        const observerOptions = {
+            threshold: 0.5,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            generateLoanwords();
+            generateWaseiEigo();
+            generateAbbreviations();
+            generateBrands();
+            generateJapaneseToEnglish();
+            generateAudioGame();
+            loadQuiz();
+            
+            // Observe all fade-in elements
+            document.querySelectorAll('.fade-in').forEach(el => {
+                observer.observe(el);
+            });
+            
+            // Smooth scroll for navigation
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+        });
+
+        // Add parallax effect to hero
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const hero = document.querySelector('.hero');
+            if (hero) {
+                hero.style.transform = `translateY(${scrolled * 0.1}px)`;
+            }
+        });
+    </script>
+</body>
+</html>
